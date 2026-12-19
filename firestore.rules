@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Recuerdos: solo se puede entrar si se conoce el código de pareja (va en el enlace).
+    // No hay forma de listar los códigos existentes.
+    match /parejas/{codigo}/recuerdos/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['title', 'date', 'desc', 'img', 'createdAt'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 100
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && request.resource.data.desc is string && request.resource.data.desc.size() <= 400
+        && request.resource.data.img is string && request.resource.data.img.size() < 950000;
+    }
+
+    // Fechas especiales
+    match /parejas/{codigo}/config/{doc} {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list && request.resource.data.items.size() == 3;
+    }
+  }
+}
