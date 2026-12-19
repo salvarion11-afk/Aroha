@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior estilo App Bar -->
+  <header class="top-app-bar">
+    <div class="top-app-bar__row">
+      <span class="material-icons-round top-app-bar__icon">favorite</span>
+      <div class="top-app-bar__title">
+        <h1>Nuestra Historia</h1>
+        <p id="counter"></p>
+      </div>
+      <button class="icon-button" id="btnMilestones" title="Fechas especiales">
+        <span class="material-icons-round">cake</span>
+      </button>
+      <button class="icon-button" id="btnExport" title="Exportar datos">
+        <span class="material-icons-round">download</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: días juntos -->
+    <section class="hero">
+      <p class="hero__label">Llevamos juntos</p>
+      <p class="hero__days" id="heroDays">—</p>
+      <p class="hero__since" id="heroSince"></p>
+    </section>
+
+    <!-- Hitos especiales -->
+    <section class="milestones" id="milestones"></section>
+
+    <!-- Estado vacío -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-state__art">📸💕</div>
+      <h2>Aún no hay recuerdos</h2>
+      <p>Toca el botón <strong>+</strong> para añadir vuestra primera foto juntos.</p>
+    </section>
+
+    <!-- Línea de tiempo cronológica -->
+    <section id="timeline" class="timeline" aria-live="polite"></section>
+  </main>
+
+  <!-- FAB para añadir foto -->
+  <button class="fab" id="btnAdd" aria-label="Añadir foto">
+    <span class="material-icons-round">add_photo_alternate</span>
+    <span>Añadir recuerdo</span>
+  </button>
+
+  <!-- Diálogo (Modal) -->
+  <div class="scrim" id="scrim"></div>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true">
+    <h2 class="dialog__title">Nuevo recuerdo</h2>
+
+    <div class="photo-preview" id="photoPreview">
+      <span class="material-icons-round">cloud_upload</span>
+      <p>Toca para elegir una foto</p>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+    </div>
+
+    <label class="field">
+      <span>Título</span>
+      <input type="text" id="fTitle" maxlength="60" placeholder="Ej: Primer viaje juntos" />
+    </label>
+
+    <label class="field">
+      <span>Fecha</span>
+      <input type="date" id="fDate" />
+    </label>
+
+    <label class="field">
+      <span>Descripción (opcional)</span>
+      <textarea id="fDesc" rows="3" maxlength="300" placeholder="¿Qué hicieron ese día?"></textarea>
+    </label>
+
+    <div class="dialog__actions">
+      <button class="btn btn--text" id="btnCancel">Cancelar</button>
+      <button class="btn btn--filled" id="btnSave">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Diálogo de hitos -->
+  <div class="dialog" id="dialogMilestones" role="dialog" aria-modal="true">
+    <h2 class="dialog__title">Nuestras fechas especiales</h2>
+
+    <div class="milestone-row">
+      <span class="material-icons-round">waving_hand</span>
+      <div><strong>Nos conocimos</strong><small id="msDays0"></small></div>
+      <input type="date" id="msDate0" />
+    </div>
+    <div class="milestone-row">
+      <span class="material-icons-round">restaurant</span>
+      <div><strong>Primera cita</strong><small id="msDays1"></small></div>
+      <input type="date" id="msDate1" />
+    </div>
+    <div class="milestone-row">
+      <span class="material-icons-round">favorite</span>
+      <div><strong>Primer beso</strong><small id="msDays2"></small></div>
+      <input type="date" id="msDate2" />
+    </div>
+
+    <p class="milestone-note">El contador de «días juntos» cuenta desde el día que os conocisteis. Cambia las fechas si el año no es correcto.</p>
+
+    <div class="dialog__actions">
+      <button class="btn btn--text" id="btnMsCancel">Cerrar</button>
+      <button class="btn btn--filled" id="btnMsSave">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Snackbar -->
+  <div class="snackbar" id="snackbar"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
