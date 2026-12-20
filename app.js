@@ -401,6 +401,9 @@ $("#btnExport").addEventListener("click", () => {
   toast("Copia de seguridad descargada");
 });
 
+/* ---------- Enlace al álbum mensual (lleva el código de pareja) ---------- */
+$("#btnAlbum").href = "album.html" + location.hash;
+
 /* ---------- Arranque ---------- */
 renderMilestones();
 if (firebaseReady) {

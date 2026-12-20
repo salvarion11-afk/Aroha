@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sus favoritas 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-persona="2">
+  <!-- Barra superior -->
+  <header class="top-app-bar">
+    <div class="top-app-bar__row">
+      <a class="icon-button" id="btnBack" href="index.html" title="Volver" style="margin-left:0">
+        <span class="material-icons-round">arrow_back</span>
+      </a>
+      <span class="material-icons-round top-app-bar__icon">favorite</span>
+      <div class="top-app-bar__title">
+        <h1 id="pageTitle">Sus favoritas 💖</h1>
+        <p id="counter"></p>
+      </div>
+      <button class="icon-button" id="btnEditName" title="Cambiar nombre">
+        <span class="material-icons-round">edit</span>
+      </button>
+      <a class="icon-button" id="btnAlbum" href="album.html" title="Álbum mensual">
+        <span class="material-icons-round">photo_library</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Estado vacío -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-state__art">💖📸</div>
+      <h2>Aún no hay fotos favoritas</h2>
+      <p>Toca el botón <strong>+</strong> para añadir las fotos que más te gustan (máximo 10).</p>
+    </section>
+
+    <!-- Rejilla de favoritas -->
+    <section id="favGrid" class="fav-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- FAB para añadir foto -->
+  <button class="fab" id="btnAdd" aria-label="Añadir foto favorita">
+    <span class="material-icons-round">add_photo_alternate</span>
+    <span>Añadir favorita</span>
+  </button>
+
+  <!-- Diálogo -->
+  <div class="scrim" id="scrim"></div>
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true">
+    <h2 class="dialog__title">Nueva foto favorita</h2>
+
+    <div class="photo-preview" id="photoPreview">
+      <span class="material-icons-round">cloud_upload</span>
+      <p>Toca para elegir una foto</p>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+    </div>
+
+    <label class="field">
+      <span>Nota (opcional)</span>
+      <input type="text" id="fNote" maxlength="80" placeholder="Ej: Mi favorita del verano" />
+    </label>
+
+    <div class="dialog__actions">
+      <button class="btn btn--text" id="btnCancel">Cancelar</button>
+      <button class="btn btn--filled" id="btnSave">Guardar</button>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="favoritos.js"></script>
+</body>
+</html>
