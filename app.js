@@ -140,7 +140,7 @@ function compressImage(file) {
           max = Math.round(max * 0.85);
           q = Math.max(0.5, q - 0.05);
         }
-        reject(new Error("Imagen demasiado grande"));
+        reject(new Error("Imagen demasiado grande amor"));
       };
       img.onerror = reject;
       img.src = reader.result;
@@ -165,7 +165,7 @@ function renderMilestones() {
       <span class="material-icons-round">${esc(m.icon)}</span>
       <div>
         <strong>${esc(m.label)}</strong>
-        <small>${isToday ? "🎉 ¡Hoy es el aniversario!" : `Hace ${days} ${days === 1 ? "día" : "días"} · ${formatShort(m.date)}`}</small>
+        <small>${isToday ? "🎉 ¡Hoy es nuestro aniversario!" : `Hace ${days} ${days === 1 ? "día" : "días"} · ${formatShort(m.date)}`}</small>
       </div>`;
     box.appendChild(el);
   });
@@ -230,7 +230,7 @@ let currentImg = null;
 
 function openDialog() {
   if (!firebaseReady) {
-    toast("Falta configurar Firebase (mira LEEME-FIREBASE.md)");
+    toast("Falta configurar Firebase");
     return;
   }
   currentImg = null;
@@ -318,7 +318,7 @@ $("#btnMilestones").addEventListener("click", () => {
 });
 $("#btnMsCancel").addEventListener("click", closeDialogs);
 $("#btnMsSave").addEventListener("click", async () => {
-  if (!firebaseReady) { toast("Falta configurar Firebase (mira LEEME-FIREBASE.md)"); return; }
+  if (!firebaseReady) { toast("Falta configurar Firebase "); return; }
   const items = milestones.map((m, i) => {
     const v = $(`#msDate${i}`).value;
     return { ...m, date: v || m.date };
@@ -383,7 +383,7 @@ $("#btnShare").addEventListener("click", async () => {
   }
   try {
     await navigator.clipboard.writeText(url);
-    toast("🔗 Enlace copiado. Envíaselo tal cual (incluye el código)");
+    toast("🔗 Enlace copiado. Envíaselo tal cual");
   } catch {
     prompt("Copia este enlace y envíaselo (incluye el código):", url);
   }
