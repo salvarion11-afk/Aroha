@@ -7,9 +7,9 @@ const MAX_IMG_CHARS = 800000; // las reglas de Firestore aceptan < 950000
 
 // Fechas por defecto — ¡cámbialas en «Nuestras fechas especiales» si el año no coincide!
 const DEFAULT_MILESTONES = [
-  { icon: "waving_hand", label: "Nos conocimos",  date: "2024-04-24" },
-  { icon: "restaurant",  label: "Primera cita",   date: "2024-05-01" },
-  { icon: "favorite",    label: "Primer beso",    date: "2024-05-07" },
+  { icon: "waving_hand", label: "Nos conocimos",  date: "2026-04-24" },
+  { icon: "restaurant",  label: "Primera cita",   date: "2026-05-01" },
+  { icon: "favorite",    label: "Primer beso",    date: "2026-05-07" },
 ];
 
 const $ = (s) => document.querySelector(s);
